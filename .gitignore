@@ -1,0 +1,10 @@
+/node_modules
+/.astro/
+/.astro-output/
+/.vinext/
+/dist/
+/.sites-runtime/
+/.wrangler/
+.DS_Store
+.pnpm-debug.log*
+.env*

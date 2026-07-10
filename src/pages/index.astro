@@ -1,0 +1,495 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader";
+import "../styles/global.css";
+
+type MenuItem = {
+  name: string;
+  description: string;
+  price: string;
+  tag?: string;
+};
+
+type Review = {
+  quote: string;
+  author: string;
+  detail: string;
+};
+
+const menu: MenuItem[] = [
+  {
+    name: "Flat white",
+    description: "Doble espresso, leche texturizada y granos de temporada.",
+    price: "$4.800",
+    tag: "Favorito",
+  },
+  {
+    name: "Croissant de almendras",
+    description: "Hojaldre de manteca, crema frangipane y almendras tostadas.",
+    price: "$5.200",
+  },
+  {
+    name: "Danish de frambuesa",
+    description: "Masa laminada, crema pastelera y fruta fresca.",
+    price: "$5.600",
+    tag: "Nuevo",
+  },
+  {
+    name: "Roll de canela",
+    description: "Canela, azúcar mascabo y glaseado cítrico liviano.",
+    price: "$4.900",
+  },
+];
+
+const reviews: Review[] = [
+  {
+    quote:
+      "El café está buenísimo, pero lo mejor es que el lugar te hace bajar dos cambios apenas entrás.",
+    author: "Juli",
+    detail: "Vecina de Lomas",
+  },
+  {
+    quote:
+      "La pastelería se nota recién hecha. El danish de frambuesa ya es mi pedido fijo.",
+    author: "Martín",
+    detail: "Cliente habitual",
+  },
+  {
+    quote:
+      "Un rincón hermoso para trabajar un rato o encontrarse con alguien sin el ruido del centro.",
+    author: "Cami",
+    detail: "Local Guide",
+  },
+];
+
+const mapQuery = encodeURIComponent(
+  "Laprida 780, Lomas de Zamora, Buenos Aires, Argentina",
+);
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Casa Miga: café de especialidad y pastelería artesanal en el corazón de Lomas de Zamora."
+    />
+    <meta name="theme-color" content="#f5efe4" />
+    <meta property="og:title" content="Casa Miga — Café lento. Días mejores." />
+    <meta
+      property="og:description"
+      content="Café de especialidad, pastelería recién hecha y una mesa al sol en Lomas."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/hero-cafe.webp" />
+    <title>Casa Miga — Café de especialidad en Lomas</title>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+
+  <body class="bg-cream text-espresso antialiased selection:bg-raspberry selection:text-white">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="bg-espresso px-4 py-2.5 text-center text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-cream sm:text-xs">
+      Horneamos cada mañana <span class="mx-2 text-raspberry">●</span> Lomas de Zamora
+    </div>
+
+    <header class="site-header" data-header>
+      <div class="container-wide flex h-[76px] items-center justify-between lg:h-[88px]">
+        <a href="#inicio" class="font-display text-[2rem] leading-none tracking-[-0.04em]" aria-label="Casa Miga, ir al inicio">
+          Casa Miga
+        </a>
+
+        <nav class="hidden items-center gap-9 text-sm font-semibold lg:flex" aria-label="Navegación principal">
+          <a class="nav-link" href="#carta">La carta</a>
+          <a class="nav-link" href="#casa">Nuestra casa</a>
+          <a class="nav-link" href="#opiniones">Opiniones</a>
+          <a class="nav-link" href="#visitanos">Visitarnos</a>
+        </nav>
+
+        <a class="button button-outline hidden lg:inline-flex" href="#visitanos">
+          Reservar mesa
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <button
+          class="menu-button lg:hidden"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-button
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <nav id="mobile-menu" class="mobile-menu lg:hidden" aria-label="Navegación móvil" data-mobile-menu hidden>
+        <a href="#carta">La carta</a>
+        <a href="#casa">Nuestra casa</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#visitanos">Visitarnos</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="container-wide pb-12 pt-10 sm:pt-14 lg:pb-20 lg:pt-16">
+        <div class="grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 xl:gap-24">
+          <div class="relative z-10">
+            <p class="eyebrow hero-enter" style="--hero-delay: 100ms">
+              Café de especialidad · Lomas
+            </p>
+            <h1 class="hero-title hero-enter" style="--hero-delay: 180ms">
+              Café lento.<br />
+              <em>Días mejores.</em>
+            </h1>
+            <p class="hero-copy hero-enter" style="--hero-delay: 280ms">
+              Café de origen, pastelería recién hecha y una mesa al sol para bajar un cambio.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 hero-enter min-[420px]:flex-row" style="--hero-delay: 360ms">
+              <a class="button button-primary" href="#carta">
+                Ver la carta <span aria-hidden="true">→</span>
+              </a>
+              <a class="button button-ghost" href="#visitanos">
+                Cómo llegar <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="open-pill hero-enter" style="--hero-delay: 440ms" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-open-status>Hoy · 8:00—20:00</span>
+            </div>
+          </div>
+
+          <div class="hero-media hero-enter" style="--hero-delay: 220ms" data-hero-media>
+            <div class="hero-photo-wrap">
+              <img
+                src="/images/hero-cafe.webp"
+                alt="Latte y croissant de Casa Miga sobre una mesa iluminada por el sol"
+                width="1536"
+                height="1024"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="floating-note" aria-hidden="true">
+              <span class="font-display text-3xl">100%</span>
+              <span>Hecho en casa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="overflow-hidden border-y border-espresso/12 bg-oat/55 py-4" aria-label="Valores de Casa Miga">
+        <div class="marquee-track text-xs font-bold uppercase tracking-[0.23em] text-espresso/70">
+          <span>Granos de estación</span><i>✦</i><span>Hojaldre artesanal</span><i>✦</i><span>Alternativas vegetales</span><i>✦</i><span>Pet friendly</span><i>✦</i>
+          <span aria-hidden="true">Granos de estación</span><i aria-hidden="true">✦</i><span aria-hidden="true">Hojaldre artesanal</span><i aria-hidden="true">✦</i><span aria-hidden="true">Alternativas vegetales</span><i aria-hidden="true">✦</i><span aria-hidden="true">Pet friendly</span><i aria-hidden="true">✦</i>
+        </div>
+      </div>
+
+      <section id="carta" class="section-space overflow-hidden">
+        <div class="container-wide">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Nuestra carta</p>
+              <h2>Favoritos de la casa.</h2>
+            </div>
+            <p>
+              Una carta corta que cambia con la estación. Todo se prepara en el día, sin vueltas ni atajos.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
+            <div class="menu-list" data-reveal-group>
+              {menu.map((item, index) => (
+                <article class="menu-item" data-reveal style={`--delay: ${index * 80}ms`}>
+                  <span class="menu-number">0{index + 1}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h3>{item.name}</h3>
+                      {item.tag && <span class="menu-tag">{item.tag}</span>}
+                    </div>
+                    <p>{item.description}</p>
+                  </div>
+                  <strong>{item.price}</strong>
+                </article>
+              ))}
+
+              <a class="text-link mt-8 inline-flex" href="#visitanos">
+                Consultar la carta completa <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <figure class="menu-photo" data-reveal style="--delay: 140ms">
+              <img
+                src="/images/pasteleria.webp"
+                alt="Croissant de almendras, danish de frambuesa y roll de canela"
+                width="1448"
+                height="1086"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>Del horno</span>
+                <strong>Todos los días, desde las 8.</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="casa" class="story-section section-space">
+        <div class="container-wide">
+          <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+            <figure class="story-photo" data-reveal>
+              <img
+                src="/images/interior.webp"
+                alt="Interior cálido de Casa Miga con mesas de piedra y madera"
+                width="1448"
+                height="1086"
+                loading="lazy"
+              />
+              <figcaption>Un rincón tranquilo a metros del centro.</figcaption>
+            </figure>
+
+            <div data-reveal style="--delay: 120ms">
+              <p class="eyebrow text-raspberry-light">Nuestra casa</p>
+              <h2 class="story-title">Menos apuro.<br />Más sobremesa.</h2>
+              <p class="story-copy">
+                Casa Miga nació con una idea simple: hacer pocas cosas, hacerlas bien y crear un lugar al que siempre dé gusto volver.
+              </p>
+              <p class="story-copy">
+                Elegimos granos argentinos de especialidad, trabajamos con productores cercanos y amasamos cada madrugada en nuestro propio obrador.
+              </p>
+
+              <div class="mt-9 grid grid-cols-2 gap-5 border-t border-cream/18 pt-7 sm:grid-cols-3">
+                <div><strong>2021</strong><span>abrimos</span></div>
+                <div><strong>3</strong><span>orígenes</span></div>
+                <div class="col-span-2 sm:col-span-1"><strong>7/7</strong><span>horneamos</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="opiniones" class="section-space bg-oat/45">
+        <div class="container-wide">
+          <div class="mx-auto max-w-3xl text-center" data-reveal>
+            <p class="eyebrow justify-center">Lo dicen ellos</p>
+            <h2 class="section-title">Las mejores mesas se recomiendan.</h2>
+          </div>
+
+          <div class="mt-12 grid gap-4 md:grid-cols-3" data-reveal-group>
+            {reviews.map((review, index) => (
+              <figure class="review-card" data-reveal style={`--delay: ${index * 100}ms`}>
+                <div class="flex gap-1 text-raspberry" aria-label="5 estrellas">★★★★★</div>
+                <blockquote>“{review.quote}”</blockquote>
+                <figcaption>
+                  <span>{review.author}</span>
+                  <small>{review.detail}</small>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="visitanos" class="section-space">
+        <div class="container-wide">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Visitarnos</p>
+              <h2>Tu mesa te espera.</h2>
+            </div>
+            <p>
+              Estamos en pleno Lomas, a pocas cuadras de la estación. Vení sin reserva o escribinos si son varios.
+            </p>
+          </div>
+
+          <div class="location-card mt-12" data-reveal>
+            <div class="location-info">
+              <div>
+                <p class="info-label">Dirección</p>
+                <p class="info-value">Laprida 780<br />Lomas de Zamora, Buenos Aires</p>
+                <p class="info-note">Dirección de ejemplo; no hay un local en esta ubicación.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-6 border-y border-espresso/12 py-7">
+                <div>
+                  <p class="info-label">Lun — Vie</p>
+                  <p class="info-value text-lg">8:00 — 20:00</p>
+                </div>
+                <div>
+                  <p class="info-label">Sáb — Dom</p>
+                  <p class="info-value text-lg">9:00 — 20:30</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <a
+                  class="button button-primary"
+                  href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Abrir en Maps
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link-icon lucide-external-link shrink-0" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+                <a class="button button-ghost" href="https://wa.me/5491134567890" target="_blank" rel="noreferrer">
+                  Escribirnos
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link-icon lucide-external-link shrink-0" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="map-wrap">
+              <iframe
+                title="Mapa de Casa Miga en Lomas de Zamora"
+                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                width="600"
+                height="450"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container-wide pb-8 lg:pb-12">
+        <div class="closing-cta" data-reveal>
+          <p class="eyebrow justify-center text-raspberry-light">Nos vemos en Lomas</p>
+          <h2>Hay días que piden<br /><em>café y algo rico.</em></h2>
+          <a class="button button-light mt-8" href="#visitanos">
+            Reservar una mesa <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-espresso text-cream">
+      <div class="container-wide py-10 lg:py-12">
+        <div class="flex flex-col justify-between gap-8 border-b border-cream/15 pb-9 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-display text-4xl tracking-[-0.03em] sm:text-5xl">Casa Miga</p>
+            <p class="mt-2 text-sm text-cream/55">Café, pastelería y tiempo para vos.</p>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <a class="footer-link" href="#carta">Carta</a>
+            <a class="footer-link" href="#casa">Nuestra casa</a>
+            <a class="footer-link" href="#visitanos">Ubicación</a>
+            <a class="footer-link inline-flex items-center gap-1" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+              Instagram
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link-icon lucide-external-link shrink-0" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 pt-7 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Casa Miga. Marca ficticia para demostración.</p>
+          <p>
+            Sitio creado por
+            <a class="ml-1 inline-flex items-center gap-1 whitespace-nowrap font-bold text-raspberry-light transition-colors hover:text-white" href="https://pablolabs.com.ar" target="_blank" rel="noreferrer">
+              Pablolabs
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link-icon lucide-external-link shrink-0" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+      const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+      const header = document.querySelector<HTMLElement>("[data-header]");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const closeMenu = () => {
+        if (!menuButton || !mobileMenu) return;
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menú");
+        mobileMenu.hidden = true;
+      };
+
+      menuButton?.addEventListener("click", () => {
+        if (!mobileMenu) return;
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+        mobileMenu.hidden = isOpen;
+      });
+
+      mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+      const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 20);
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+
+      const revealElements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+
+      if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => element.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+        );
+
+        revealElements.forEach((element) => observer.observe(element));
+
+        requestAnimationFrame(() => {
+          revealElements.forEach((element) => {
+            const rect = element.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+              element.classList.add("is-visible");
+              observer.unobserve(element);
+            }
+          });
+        });
+      }
+
+      const status = document.querySelector<HTMLElement>("[data-open-status]");
+      if (status) {
+        const now = new Date();
+        const day = now.getDay();
+        const hour = now.getHours() + now.getMinutes() / 60;
+        const weekend = day === 0 || day === 6;
+        const opens = weekend ? 9 : 8;
+        const closes = weekend ? 20.5 : 20;
+        status.textContent =
+          hour >= opens && hour < closes
+            ? `Abierto ahora · hasta las ${weekend ? "20:30" : "20:00"}`
+            : `Hoy · ${weekend ? "9:00—20:30" : "8:00—20:00"}`;
+      }
+
+      const heroMedia = document.querySelector<HTMLElement>("[data-hero-media]");
+      if (heroMedia && !reducedMotion.matches) {
+        let ticking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const offset = Math.min(window.scrollY * 0.035, 20);
+              heroMedia.style.setProperty("--parallax", `${offset}px`);
+              ticking = false;
+            });
+          },
+          { passive: true },
+        );
+      }
+    </script>
+  </body>
+</html>
